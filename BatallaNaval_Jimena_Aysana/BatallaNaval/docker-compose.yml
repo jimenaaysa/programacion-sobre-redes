@@ -1,0 +1,17 @@
+services:
+  servidor:
+    build: .
+    image: batalla-naval-servidor
+    container_name: batalla-naval-servidor
+    restart: unless-stopped
+    environment:
+      PUERTO: "5555"
+      HISTORIAL: /app/data/historial.txt
+      TZ: America/Argentina/Buenos_Aires
+    ports:
+      - "5555:5555"            # puerto_PC:puerto_contenedor
+    volumes:
+      - historial:/app/data    # el historial de partidas sobrevive a 'docker compose down'
+
+volumes:
+  historial:
